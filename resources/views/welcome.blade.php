@@ -89,12 +89,15 @@
 
     <div class="hero">
       <div class="hero-slide">
-        @foreach ($data['jumbo'] as $r)
+        @if (!empty($data['jumbo']))
+                  @foreach ($data['jumbo'] as $r)
                   <div
           class="img overlay"
           style="background-image: url({{asset('storage/' . $r->gambar)}})"
         ></div>
         @endforeach
+        @endif
+
 
 
       </div>
@@ -250,7 +253,10 @@
           <div class="col-lg-7 mb-5 mb-lg-0 order-lg-2">
             
             <div class="img-about dots">
-              <img src="{{asset('storage/' . $data['roomb']->gambar)}}" alt="Image" class="img-fluid" />
+              @if (!empty($data['roomb']))
+                 <img src="{{asset('storage/' . $data['roomb']->gambar)}}" alt="Image" class="img-fluid" />
+              @endif
+             
             </div>
           </div>
           <div class="col-lg-4">
@@ -261,9 +267,12 @@
               <div class="feature-text">
                 <h3 class="heading">Fasilitas</h3>
                 <p class="text-black-50">
+                                @if (!empty($data['roomb']))
                   @foreach ($data['roomb']->fasilitas as $fasilitas)
                  {{$fasilitas->nama_fasilitas}},
                    @endforeach
+              @endif
+
                 </p>
               </div>
             </div>
@@ -287,7 +296,10 @@
               <div class="feature-text">
                 <h3 class="heading">Harga Per Bulan</h3>
                 <p class="text-black-50">
-                  Rp{{number_format($data['roomb']->harga, 0, ',' , '.')}}
+                  @if (!empty($data['roomb']))
+                                      Rp{{number_format($data['roomb']->harga, 0, ',' , '.')}}
+                  @endif
+
                 </p>
               </div>
             </div>
@@ -302,7 +314,10 @@
         <div class="row justify-content-between mb-5">
           <div class="col-lg-7 mb-5 mb-lg-0">
             <div class="img-about dots">
-              <img src="{{asset('storage/' . $data['roomp']->gambar)}}" alt="Image" class="img-fluid" />
+              @if ($data['roomp'])
+                   <img src="{{asset('storage/' . $data['roomp']->gambar)}}" alt="Image" class="img-fluid" />
+              @endif
+           
             </div>
           </div>
           <div class="col-lg-4">
@@ -316,9 +331,12 @@
               <div class="feature-text">
                 <h3 class="heading">Fasilitas</h3>
                 <p class="text-black-50">
-                  @foreach ($data['roomp']->fasilitas as $fasilitas)
+                  @if ($data['roomp'])
+                                     @foreach ($data['roomp']->fasilitas as $fasilitas)
                  {{$fasilitas->nama_fasilitas}},
-                   @endforeach
+                   @endforeach 
+                  @endif
+
                 </p>
               </div>
             </div>
@@ -342,7 +360,10 @@
               <div class="feature-text">
                 <h3 class="heading">Harga Per Bulan</h3>
                 <p class="text-black-50">
-                  Rp{{number_format($data['roomp']->harga, 0, ',' , '.')}}
+                  @if (!empty($data['roomp']))
+                    Rp{{number_format($data['roomp']->harga, 0, ',' , '.')}}
+                  @endif
+                  
                 </p>
               </div>
             </div>
@@ -359,7 +380,10 @@
         <div class="row justify-content-between mb-5">
           <div class="col-lg-7 mb-5 mb-lg-0 order-lg-2">
             <div class="img-about dots">
-              <img src="{{asset('storage/' . $data['roomu']->gambar)}}" alt="Image" class="img-fluid" />
+              @if (!empty($data['roomu']))
+                 <img src="{{asset('storage/' . $data['roomu']->gambar)}}" alt="Image" class="img-fluid" />
+              @endif
+             
             </div>
           </div>
           <div class="col-lg-4">
@@ -370,9 +394,12 @@
               <div class="feature-text">
                 <h3 class="heading">Fasilitas</h3>
                 <p class="text-black-50">
-                  @foreach ($data['roomu']->fasilitas as $fasilitas)
+                  @if (!empty($data['roomu']))
+                                      @foreach ($data['roomu']->fasilitas as $fasilitas)
                  {{$fasilitas->nama_fasilitas}},
                    @endforeach
+                  @endif
+
                 </p>
               </div>
             </div>
@@ -396,7 +423,10 @@
               <div class="feature-text">
                 <h3 class="heading">Harga Per Bulan</h3>
                 <p class="text-black-50">
-Rp{{number_format($data['roomu']->harga, 0, ',' , '.')}}
+                  @if (!empty($data['roomu']))
+                    Rp{{number_format($data['roomu']->harga, 0, ',' , '.')}}
+                  @endif
+
                 </p>
               </div>
             </div>
