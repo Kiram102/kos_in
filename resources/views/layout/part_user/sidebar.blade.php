@@ -1,4 +1,4 @@
-        <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+        <aside id="layout-menu" class=" layout-menu menu-vertical menu bg-menu-theme">
           <div class="app-brand demo">
             <a href="index.html" class="app-brand-link">
               <span class="app-brand-logo demo">
@@ -56,7 +56,7 @@
                   </g>
                 </svg>
               </span>
-              <span class="app-brand-text demo menu-text fw-bolder ms-2">Sneat</span>
+              <span class="app-brand-text demo menu-text fw-bolder ms-2">Kos-in</span>
             </a>
 
             <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
@@ -66,13 +66,18 @@
 
           <div class="menu-inner-shadow"></div>
 
+        
+
+
           <ul class="menu-inner py-1">
-            {{-- <li class=" {{request()->routeIs('brand.index') ? 'menu-item active' : 'menu-item'}}">
-              <a href="{{route('brand.index')}}" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-home-circle"></i>
-                <div data-i18n="Analytics">Brand</div>
+                    
+             <li class=" {{request()->routeIs('tagihan*') ? 'menu-item active' : 'menu-item'}}">
+              <a href="{{route('tagihan')}}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-money"></i>
+                <div data-i18n="Analytics">Tagihan</div>
               </a>
-            </li> --}}
+            </li>
+
 
           </ul>
         </aside>

@@ -8,8 +8,8 @@ status
 harga
 gambar
 --}}
-
-            <div class="container-xxl flex-grow-1 container-p-y">
+          
+            <div class="container-xxl flex-grow-1 ">
               <h4 class="fw-bold py-3 mb-4"><span class="text-muted fw-light">Fasilitas/</span> Create</h4>
 
               <div class="row">
@@ -46,6 +46,9 @@ gambar
                           @enderror
                           <img id="blah"  class="mt-2" src="#" alt="" / width="15%">
                       </div>
+              
+                   <a class="btn btn-warning text-white" type="button" href="{{route('fasilitas')}}">Go Back</a>
+              
                         <button type="submit" class="btn btn-primary">Send</button>
                       </form>
                     </div>

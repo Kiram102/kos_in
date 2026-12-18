@@ -11,13 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('penghunis', function (Blueprint $table) {
+        Schema::create('paymants', function (Blueprint $table) {
             $table->id();
-            $table->string('nama');
-            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->foreignId('ruangan_id')->constrained('ruangans')->cascadeOnDelete();
-            $table->date('start');
-            $table->date('end');
+            $table->foreignId('tagihan_id')->constrained('tagihans')->cascadeOnDelete();
+            $table->integer('amount');
+            $table->string('status');
+            $table->timestamp('payment_date')->nullable();
             $table->timestamps();
         });
     }
@@ -27,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('penghunis');
+        Schema::dropIfExists('paymants');
     }
 };

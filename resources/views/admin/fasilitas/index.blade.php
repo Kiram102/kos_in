@@ -50,9 +50,10 @@
                             </button>
                             <div class="dropdown-menu">
                               <a class="dropdown-item" href="{{route('fasilitas.edit',  $data->id)}}"
-                                ><i class="bx bx-edit-alt me-1"></i> Edit</a
-                              >
-                              <form action="{{route('user.delete',$data->id)}}" method="POST">
+                                ><i class="bx bx-edit-alt me-1"></i> Edit</a>
+                              <a class="dropdown-item" href="{{route('fasilitas.show',  $data->id)}}"
+                                ><i class="bx bx-show-alt me-1"></i> Show</a>
+                              <form action="{{route('fasilitas.delete',$data->id)}}" method="POST">
                                 @csrf
                                 @method('DELETE')
 
@@ -66,6 +67,7 @@
                         </td>
                       </tr>
                       @empty
+
                       @endforelse
 
                     </tbody>

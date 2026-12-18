@@ -2,7 +2,7 @@
 @section('content')
 
 
-            <div class="container-xxl flex-grow-1 container-p-y">
+            <div class="container-xxl flex-grow-1 ">
               <h4 class="fw-bold py-3 mb-4"><span class="text-muted fw-light">Fasilitas/</span> Edit</h4>
 
               <div class="row">
@@ -40,6 +40,7 @@
                           @endif
                           
                       </div>
+                        <a class="btn btn-warning text-white" type="button" href="{{route('fasilitas')}}">Go Back</a>
                         <button type="submit" class="btn btn-primary">Send</button>
                       </form>
                     </div>

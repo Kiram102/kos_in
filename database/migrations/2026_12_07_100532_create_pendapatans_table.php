@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('pendapatans', function (Blueprint $table) {
             $table->id();
             $table->enum('type',['masuk','keluar'])->default('masuk');
-            $table->decimal('total_uang');
+            $table->decimal('total_uang',12,2);
             $table->text('alasan');
             $table->timestamps();
         });

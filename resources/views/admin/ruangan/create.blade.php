@@ -11,13 +11,44 @@ gambar
 
             <div class="container-xxl flex-grow-1 container-p-y">
               <h4 class="fw-bold py-3 mb-4"><span class="text-muted fw-light">Ruangan/</span> Create</h4>
+                             <div class="col-xl">
+                  <div class="card mb-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                      <h5 class="mb-0">(Kosongkan Jika Tidak Ada Penghuni)</h5>
+                    </div>
+                    <div class="card-body">
+ <form method="POST" action="{{route('ruangan.store')}}" enctype="multipart/form-data">
+                        @csrf
+                      <div class="mb-3">
+                        <label for="exampleFormControlSelect2" class="form-label">Penghuni</label>
+                       <select class="select2 form-select"  name="penghuni">
+                        <option selected value="{{null}}">Jangan Pilih Jika Belum Berpenghuni</option>
+                                    @foreach ($user as $data)
+                                        <option value="{{$data->id}}">{{$data->name}}</option>
+                                    @endforeach
+                       </select>
 
+                                               @error('penghuni')
+                            <p class="text-danger mt-2">{{$message}}</p>
+                          @enderror
+                
+                      </div>
+                                            <div class="mb-3 row">
+                        
+                        {{-- <div class="">
+                          <label for="html5-date-input" class="form-label">Tanggal Masuk</label>
+                          <input class="form-control" name="start" type="date" value="2021-06-18" id="html5-date-input" />
+                        </div> --}}
+                      </div>
+                     
+                    </div>
+                  </div>
+                </div>
               <div class="row">
                 <div class="col-xl">
                   <div class="card mb-4">
                     <div class="card-body">
-                      <form method="POST" action="{{route('ruangan.store')}}" enctype="multipart/form-data">
-                        @csrf
+                    
                       <div class="mb-3">
                         <label for="exampleFormControlSelect1" class="form-label">Tier</label>
                         <select class="form-select" name="tier" id="exampleFormControlSelect1" aria-label="Default select example">
@@ -78,6 +109,7 @@ gambar
                           @enderror
                           <img id="blah"  class="mt-2" src="#" alt="" / width="15%">
                       </div>
+                        <a class="btn btn-warning text-white" type="button" href="{{route('ruangan')}}">Go Back</a>
                         <button type="submit" class="btn btn-primary">Send</button>
                       </form>
                     </div>
@@ -99,9 +131,17 @@ img.onchange = evt => {
     }
 }
 </script>
+<script>
+
+$(document).ready(function() {
+    $('.select2').select2();
+});
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.2.0/js/select2.min.js" integrity="sha512-XeykX9/4oy46L29oOzPLCM41D4jOWa8/tt1Ox7RCwDIETzYA+GKq9XGSVzJ07bPbgLkSbsHsIzOtjcnGyiiplw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     
 @endpush
 
 @push('styles')
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.2.0/css/select2.min.css" integrity="sha512-gtZR7imRmK6/QNz5Zbib7/EhUhKmv5MZz3LSxUSIPOdr9T80wNhKzWQeWhWcpAmkar5ekPezmdDBMk2fSTNhSQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
 @endpush

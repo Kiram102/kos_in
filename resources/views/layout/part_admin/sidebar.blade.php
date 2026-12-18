@@ -56,7 +56,7 @@
                   </g>
                 </svg>
               </span>
-              <span class="app-brand-text demo menu-text fw-bolder ms-2">Sneat</span>
+              <span class="app-brand-text demo menu-text fw-bolder ms-2">Kos-in</span>
             </a>
 
             <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto d-block d-xl-none">
@@ -70,8 +70,8 @@
 
 
           <ul class="menu-inner py-1">
-                        <li class=" {{request()->routeIs('dashboard') ? 'menu-item active' : 'menu-item'}}">
-              <a href="{{route('dashboard')}}" class="menu-link">
+                        <li class=" {{request()->routeIs('dashboard.admin') ? 'menu-item active' : 'menu-item'}}">
+              <a href="{{route('dashboard.admin')}}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-home-circle"></i>
                 <div data-i18n="Analytics">Dashboard</div>
               </a>
@@ -86,7 +86,7 @@
             <li class=" {{request()->routeIs('ruangan*') ? 'menu-item active' : 'menu-item'}}">
               <a href="{{route('ruangan')}}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-bed"></i>
-                <div data-i18n="Analytics">User</div>
+                <div data-i18n="Analytics">Ruangan</div>
               </a>
             </li>
 
@@ -94,10 +94,16 @@
               <a href="{{route('fasilitas')}}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-box"></i>
                 
-                <div data-i18n="Analytics">User</div>
+                <div data-i18n="Analytics">Fasilitas</div>
               </a>
             </li>
-
+            <li class=" {{request()->routeIs('pendapatan*') ? 'menu-item active' : 'menu-item'}}">
+              <a href="{{route('pendapatan')}}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-money"></i>
+                
+                <div data-i18n="Analytics">Manajemen Keuangan</div>
+              </a>
+            </li>
 
           </ul>
         </aside>

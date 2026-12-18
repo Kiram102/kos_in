@@ -14,11 +14,14 @@ return new class extends Migration
         Schema::create('ruangans', function (Blueprint $table) {
             $table->id();
             $table->enum('tier',['basic','premium','ultra'])->default('basic');
+            $table->foreignId('user_id')->nullable()->constrained('users')->cascadeOnDelete();
             $table->decimal('harga',12,2);
             $table->enum('status',['ditempati','tersedia'])->default('tersedia');
             $table->string('ukuran_ruangan');
             $table->string('lantai');
             $table->string('gambar');
+            $table->date('start')->nullable();
+            $table->date('end')->nullable();
             $table->timestamps();
         });
     }

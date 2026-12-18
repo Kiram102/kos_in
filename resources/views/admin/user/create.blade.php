@@ -63,6 +63,7 @@
                             <p class="text-danger mt-2">{{$message}}</p>
                           @enderror
                       </div>
+                        <a class="btn btn-warning text-white" type="button" href="{{route('user')}}">Go Back</a>
                         <button type="submit" class="btn btn-primary">Send</button>
                       </form>
                     </div>

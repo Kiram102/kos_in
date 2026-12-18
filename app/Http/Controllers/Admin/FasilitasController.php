@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Fasilitas;
+use App\Models\Ruangan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -67,7 +68,14 @@ class FasilitasController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $fasilitas = Fasilitas::with('ruangan')->findOrFail($id);
+        return view('admin.fasilitas.show',compact('fasilitas'));
+    }
+
+    public function detach( string $fasilitasid, string $ruanganid){
+        $fasilitas = Fasilitas::findOrFail($fasilitasid);
+        $fasilitas->ruangan()->detach($ruanganid);
+        return back();
     }
 
     /**
@@ -122,6 +130,13 @@ class FasilitasController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $fasilitas = Fasilitas::find($id);
+        if ($fasilitas->icon) {
+            Storage::disk('public')->delete($fasilitas->icon);
+        }
+        $fasilitas->ruangan()->detach();
+        $fasilitas->delete();
+
+        return back()->with('success','Fasilitas Berhasil Dihapus');
     }
 }

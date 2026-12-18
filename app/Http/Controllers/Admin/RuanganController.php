@@ -4,6 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Ruangan;
+use App\Models\User;
+use Carbon\Carbon;
+use DateInterval;
+use DateTime;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -24,7 +28,8 @@ class RuanganController extends Controller
      */
     public function create()
     {
-        return view('admin.ruangan.create');
+        $user = DB::table('users')->where('role','=','penghuni')->get();
+        return view('admin.ruangan.create',compact('user'));
     }
 
     /**
@@ -39,8 +44,11 @@ class RuanganController extends Controller
             'lantai' => 'required|string',
             'ukuran_ruangan' => 'required|string',
             'nomor_ruangan' => 'required',
-            'gambar' => 'required'
+            'gambar' => 'required',
+            'penghuni' => 'nullable|unique:ruangans,user_id|exists:users,id'
         ]);
+
+
 
         $img = '';
         if ($request->hasFile('gambar')) {
@@ -55,7 +63,21 @@ class RuanganController extends Controller
         $ruangan->nomor_ruangan = $request->nomor_ruangan;
         $ruangan->ukuran_ruangan = $request->ukuran_ruangan;
         $ruangan->gambar = $img;
+        if (!empty($request->penghuni)) {
+            $ruangan->user_id = $request->penghuni;
+            $sekarang = Carbon::now();
+            $bulan_depan = Carbon::now();
+            $bulan_depan->addMonth();
+            
+            $ruangan->start = $sekarang;
+            $ruangan->end = $bulan_depan;
+        }
         $ruangan->save();
+
+
+
+
+
 
         return redirect()->route('ruangan')->with('success','Ruangan Berhasil Ditambahkan');
 
@@ -75,7 +97,8 @@ class RuanganController extends Controller
     public function edit(string $id)
     {
         $ruangan = Ruangan::find($id);
-        return view('admin.ruangan.edit', compact('ruangan'));
+        $user = DB::table('users')->where('role','=','penghuni')->get();
+        return view('admin.ruangan.edit', compact('ruangan','user'));
     }
 
     /**
@@ -92,7 +115,8 @@ class RuanganController extends Controller
             'lantai' => 'required|string',
             'ukuran_ruangan' => 'required|string',
             'nomor_ruangan' => 'required',
-            'gambar' => 'nullable'
+            'gambar' => 'nullable',
+            'penghuni' => 'nullable|exists:users,id|unique:ruangans,user_id,' . $id,
         ]);
 
         $img = $ruangan->gambar;
@@ -111,6 +135,15 @@ class RuanganController extends Controller
         $ruangan->nomor_ruangan = $request->nomor_ruangan;
         $ruangan->ukuran_ruangan = $request->ukuran_ruangan;
         $ruangan->gambar = $img;
+        if (!empty($request->penghuni)) {
+            $ruangan->user_id = $request->penghuni;
+            $sekarang = $request->start;
+            $bulan_depan = Carbon::createFromDate($sekarang);
+            $bulan_depan->addMonth();
+            
+            $ruangan->start = $sekarang;
+            $ruangan->end = $bulan_depan;
+        }
         $ruangan->update();
 
         return redirect()->route('ruangan')->with('success','Ruangan Berhasil Diubah');

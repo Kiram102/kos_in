@@ -13,12 +13,10 @@ return new class extends Migration
     {
         Schema::create('tagihans', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('penghuni_id')->constrained('penghunis')->cascadeOnDelete();
-            $table->date('tanggal');
-            $table->decimal('total_bayar',12,2);
-            $table->string('metode_pembayaran');
-            $table->string('status_pembayaran');
-            $table->string('snap_token');
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->string('bill_number')->unique();
+            $table->integer('gross_amount');
+            $table->string('status');
             $table->timestamps();
         });
     }

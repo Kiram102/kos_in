@@ -23,12 +23,23 @@ class AuthController extends Controller
             if (Auth::user()->role == 'pemilik') {
                 return redirect()->intended('admin');
             } else {
-                return redirect()->intended('user');
+                return redirect()->intended('user/tagihan');
             }
         }
 
         return back()->withErrors([
             'email' => 'Email dan password tidak terdaftar',
         ])->onlyInput('email');
+    }
+
+    public function logout(Request $request)
+    {
+        Auth::logout();
+    
+        $request->session()->invalidate();
+    
+        $request->session()->regenerateToken();
+    
+        return redirect('/');
     }
 }
